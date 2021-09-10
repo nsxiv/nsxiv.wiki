@@ -1,4 +1,4 @@
-this script will take care of opening remote files
+This script will take care of opening remote files.
 
 ```sh
 #!/usr/bin/env sh
@@ -49,4 +49,4 @@ args="$(remov_d "${args}")"
 get_image $urls && nsxiv $args "$cache_dir"
 ```
 
-the -d option patch rn is somewhat finicky and it will cause a segfault if a directory is provided along it (at least the version implemented into rxiv)
+The `-d` option patch rn is somewhat finicky and it will cause a segfault if a directory is provided along it (at least the version implemented into rxiv).
