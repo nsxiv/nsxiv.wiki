@@ -1,0 +1,51 @@
+this script will take care of opening remote files
+
+```sh
+#!/bin/sh
+cache_dir="/tmp/nsxiv"
+
+get_image(){
+[ -d "$cache_dir" ] || mkdir -p "$cache_dir" || exit 1
+for i in "$@"; do
+    name=${i##*/}
+    curl -sL "$i" > "$cache_dir/$name" &&
+        files="$files $cache_dir/$name"
+done
+}
+
+cleanup() {
+  rm -f "$cache_dir"/*
+}
+
+trap cleanup EXIT
+while [ -n "$1" ]; do
+  case "$1" in
+    -*)
+      case "$1" in 
+        "-A"|"-e"|"-G"|"-g"|"-N"|"-n"|\
+        "-S"|"-s"|"-z") args="$args $1 $2"; shift ;;
+        -d) ;;
+        *)args="${args} $1" ;;
+      esac
+      ;;
+    *http*://*.*) urls="${urls} $1" ;;
+    *) echo "error no url nor option" > /dev/stderr ; exit 1 ;;
+  esac
+  shift
+done
+
+remov_d() {
+  befor_d="${1%%d*}"
+  after_d="${1##*d}"
+  result="$befor_d""$after_d"
+  [ "$result" = "-" ] && result=""
+  echo "$result"
+}
+
+args="$(remov_d "${args}")"
+
+[ -n "$urls" ] || exit 1
+get_image $urls && nsxiv $args "$cache_dir"
+```
+
+the -d option patch rn is somewhat finicky and it will cause a segfault if a directory is provided along it (at least the version implemented into rxiv)
