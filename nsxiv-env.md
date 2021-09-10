@@ -2,10 +2,13 @@ The following script will run `nsxiv` using arguments extracted from the environ
 
 The order of the arguments are as follows: `NSXIV_ARGS_PRE CLI_ARGS NSXIV_ARGS_POST`. If a `--` is detected in the CLI arguments, the arguments from NSXIV_ARGS_POST are put before it.
 
+You can edit `defargs` in the script or export NSXIV_ARGS_PRE in your shell profile to change the default arguments passed to nsxiv.
+
 ```sh
 #!/usr/bin/env sh
 
-preargs="${NSXIV_ARGS_PRE:-"-a -N nsxiv-env"}"
+defargs="-a -N nsxiv-env"
+preargs="${NSXIV_ARGS_PRE:-"$defargs"}"
 postargs="$NSXIV_ARGS_POST"
 
 {
