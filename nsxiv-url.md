@@ -25,7 +25,6 @@ while [ -n "$1" ]; do
             case "$1" in 
                 "-A"|"-e"|"-G"|"-g"|"-N"|"-n"|\
                 "-S"|"-s"|"-z") args="$args $1 $2"; shift;;
-                -d) ;;
                 *) args="${args} $1";;
             esac
             ;;
@@ -35,18 +34,6 @@ while [ -n "$1" ]; do
     shift
 done
 
-remov_d() {
-    befor_d="${1%%d*}"
-    after_d="${1##*d}"
-    result="$befor_d""$after_d"
-    [ "$result" = "-" ] && result=""
-    printf "%s\n" "$result"
-}
-
-args="$(remov_d "${args}")"
-
 [ -z "$urls" ] && exit 1
 get_image $urls && nsxiv $args "$cache_dir"
 ```
-
-The `-d` option patch rn is somewhat finicky and it will cause a segfault if a directory is provided along it (at least the version implemented into rxiv).
