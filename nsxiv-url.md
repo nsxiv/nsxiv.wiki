@@ -6,7 +6,7 @@ This script will take care of opening remote files.
 cache_dir="/tmp/nsxiv"
 
 die() {
-    [ -n "$1" ] && printf '%s' "$*" >&2;
+    [ -n "$1" ] && printf '%s\n' "$*" >&2;
     exit 1
 }
 
