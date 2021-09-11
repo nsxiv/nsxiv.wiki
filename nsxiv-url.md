@@ -26,7 +26,7 @@ while [ -n "$1" ]; do
                 *) args="$args $1" ;;
             esac
             ;;
-        *http*://*.*) urls="$urls $1" ;;
+        *://*.*) urls="$urls $1" ;;
         *) echo "error no url nor option" >&2; exit 1 ;;
     esac
     shift
