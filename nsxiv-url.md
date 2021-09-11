@@ -1,38 +1,44 @@
 This script will take care of opening remote files.
 
 ```sh
-#!/usr/bin/env sh
+#!/bin/sh
 
 cache_dir="/tmp/nsxiv"
 
-get_image() {
-    [ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || exit 1
-    for i in "$@"; do
-        curl -sLO "$i" > "$cache_dir/${i##*/}"
-    done
+die() {
+    [ -n "$1" ] && printf '%s' "$*" >&2;
+    exit 1
 }
 
 cleanup() {
     rm -f -- "$cache_dir"/*
 }
 
+get_image() {
+    [ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || die
+    (cd "$cache_dir" && curl -sSLO "$1")
+}
+
+### main ###
+
+while getopts abcfhiopqrtvZA:e:G:g:N:S:s:z: opt; do
+    case "$opt" in
+        [a-z]|[A-Z]) args="$args -$opt $OPTARG" ;;
+        *) die ;;
+    esac
+done
+shift "$((OPTIND-1))"
+[ -z "$1" ] && die "No arguments given"
+
 trap cleanup EXIT
 while [ -n "$1" ]; do
     case "$1" in
-        -*)
-            case "$1" in 
-                "-A"|"-e"|"-G"|"-g"|"-N"|"-n"|\
-                "-S"|"-s"|"-z") args="$args $1 $2"; shift ;;
-                *) args="$args $1" ;;
-            esac
-            ;;
-        *://*.*) urls="$urls $1" ;;
-        *) echo "error no url nor option" >&2; exit 1 ;;
+        *://*.*) get_image "$1" ;;
+        *) echo "Invalid url: $1" >&2 ;;
     esac
     shift
 done
 
-[ -n "$urls" ] && get_image $urls
 [ "$(find "$cache_dir" -type f -print | wc -l)" -ne 0 ] &&
-    nsxiv $args "$cache_dir"
+    nsxiv -p $args "$cache_dir"
 ```
