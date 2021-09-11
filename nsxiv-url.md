@@ -5,12 +5,10 @@ This script will take care of opening remote files.
 
 cache_dir="/tmp/nsxiv"
 
-get_image(){
+get_image() {
     [ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || exit 1
     for i in "$@"; do
-        name=${i##*/}
-        curl -sL "$i" > "$cache_dir/$name" &&
-            files="$files $cache_dir/$name"
+        curl -sL "$i" > "$cache_dir/${i##*/}"
     done
 }
 
@@ -24,16 +22,17 @@ while [ -n "$1" ]; do
         -*)
             case "$1" in 
                 "-A"|"-e"|"-G"|"-g"|"-N"|"-n"|\
-                "-S"|"-s"|"-z") args="$args $1 $2"; shift;;
-                *) args="${args} $1";;
+                "-S"|"-s"|"-z") args="$args $1 $2"; shift ;;
+                *) args="$args $1" ;;
             esac
             ;;
-        *http*://*.*) urls="${urls} $1" ;;
-        *) printf "error no url nor option\n" > /dev/stderr; exit 1;;
+        *http*://*.*) urls="$urls $1" ;;
+        *) echo "error no url nor option" >&2; exit 1 ;;
     esac
     shift
 done
 
-[ -z "$urls" ] && exit 1
-get_image $urls && nsxiv $args "$cache_dir"
+[ -n "$urls" ] && get_image $urls
+[ "$(find "$cache_dir" -type f -print | wc -l)" -ne 0 ] &&
+    nsxiv $args "$cache_dir"
 ```
