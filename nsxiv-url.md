@@ -8,7 +8,7 @@ cache_dir="/tmp/nsxiv"
 get_image() {
     [ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || exit 1
     for i in "$@"; do
-        curl -sL "$i" > "$cache_dir/${i##*/}"
+        curl -sLO "$i" > "$cache_dir/${i##*/}"
     done
 }
 
