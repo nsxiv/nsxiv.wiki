@@ -3,7 +3,7 @@ The following script will run `nsxiv` using arguments extracted from the environ
 You can edit `NSXIV_OPTS` in the script or export NSXIV_OPTS in your shell profile (e.g `~/.bash_profile` or `~/.zprofile`) to change the default arguments passed to nsxiv.
 
 ```sh
-#!/bin/sh
+#!/usr/bin/env sh
 
 NSXIV_OPTS="${NSXIV_OPTS:-"-a -q"}"
 # set default args here    ^   ^  inside the quotes
