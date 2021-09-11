@@ -1,7 +1,7 @@
 This script will take care of opening remote files.
 
 ```sh
-#!/bin/sh
+#!/usr/bin/env sh
 
 cache_dir="/tmp/nsxiv"
 
