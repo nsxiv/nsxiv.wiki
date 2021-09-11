@@ -14,10 +14,9 @@ cleanup() {
     rm -f -- "$cache_dir"/*
 }
 
-get_image() {
-    [ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || die
-    (cd "$cache_dir" && curl -sSLO "$1")
-}
+get_image() (
+    cd "$cache_dir" && curl -sSLO "$1"
+)
 
 ### main ###
 
@@ -31,6 +30,7 @@ shift "$((OPTIND-1))"
 [ -z "$1" ] && die "No arguments given"
 
 trap cleanup EXIT
+[ -d "$cache_dir" ] || mkdir -p -- "$cache_dir" || die
 while [ -n "$1" ]; do
     case "$1" in
         *://*.*) get_image "$1" ;;
