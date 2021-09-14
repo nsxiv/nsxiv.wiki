@@ -1,4 +1,5 @@
-This is a modified and more performant version of the sxiv-rifle script. This script takes the first image and opens it up along with all the other images in that directory.
+This is a modified and more performant version of the sxiv-rifle script.
+This script opens an image as well as all the other images in that directory.
 
 ```sh
 #!/bin/sh
@@ -31,10 +32,10 @@ open_img () {
 }
 
 while getopts abcfhiopqrtvZA:e:G:g:N:S:s:z: opt; do
-  case "$opt" in
-    [a-z]|[A-Z]) args="$args -$opt $OPTARG" ;;
-    *) exit 1 ;;
-  esac
+    case "$opt" in
+        [a-z]|[A-Z]) args="$args -$opt $OPTARG" ;;
+        *) exit 1 ;;
+    esac
 done
 shift "$((OPTIND-1))"
 [ "$1" = '--' ] && shift
@@ -49,7 +50,7 @@ esac
 
 One thing to note here is that `-maxdepth` is not posix, so it may not be available
 on your version of `find` if you're on a non-GNU system. Please make the following
-changes if `-maxdepth` is not available for you. This will cause slight performance
+changes if `-maxdepth` is not available for you. This may cause slight performance
 decrease.
 
 ```diff
