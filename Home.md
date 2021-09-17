@@ -14,3 +14,9 @@ Here are some examples scripts which add new and commonly requested functionalit
 | [nsxiv-url](https://github.com/nsxiv/nsxiv/wiki/nsxiv-url) | Open remote files. |
 | [nsxiv-rifle](https://github.com/nsxiv/nsxiv/wiki/nsxiv-rifle) | Open all images in a directory. |
 | [nsxiv-saver](https://github.com/nsxiv/nsxiv/wiki/nsxiv-saver) | Use nsxiv as a xsecurelock screensaver |
+
+## Build scripts
+Here are some examples scripts which change the behavior of compilation/linkage:
+| Name | Comments |
+| :--  | :--      |
+| [override-config](https://github.com/nsxiv/nsxiv/wiki/override-config) | Specify only the options you want to override in config.c |
