@@ -8,9 +8,8 @@ This script opens an image as well as all the other images in that directory.
 tmp="/tmp/nsxiv_rifle_$$"
 
 listfiles () {
-    find -L "///${1%/*}" -maxdepth 1 -type f \
-      \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' \
-      -o -iname '*.webp' -o -iname '*.tiff' -o -iname '*.bmp' \) -print |
+    find -L "///${1%/*}" -maxdepth 1 -type f -print |
+      grep -iE '\.(jpe?g|png|gif|webp|tiff|bmp)$' |
       sort | tee "$tmp"
 }
 
@@ -55,8 +54,6 @@ changes if `-maxdepth` is not available for you. This may cause slight performan
 decrease.
 
 ```diff
--    find -L "///${1%/*}" -maxdepth 1 -type f \
-+    find -L "///${1%/*}" \( ! -path "///${1%/*}" -prune \) -type f \
+-    find -L "///${1%/*}" -maxdepth 1 -type f -print |
++    find -L "///${1%/*}" \( ! -path "///${1%/*}" -prune \) -type f -print |
 ```
-
-While `-iname` is not posix either, it is quite portable.
