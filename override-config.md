@@ -1,8 +1,19 @@
-This change will make your config forwards compatible with all new config
-options. Without this any additional config option will cause you to need to
-update your config.h to include new options.
+If you want to only specify changes from the default in your config and make
+your config forwards compatible then there's two ways to achive that.
 
-Steps:
+## Using a Diff/Patch
+
+Insead of changing `config.h` directly you can store your changes in a .diff and
+apply them on new updates.
+
+If you're using `git` then you can also utilize branching and rebase. For more
+information, follow this [suckless guide](http://dwm.suckless.org/customisation/patches_in_git/)
+on maintaining configuration and customization via git.
+
+## Using weak attributes
+
+This is a more convoluted approach, but if you wish to follow this then the
+steps are:
 
 1. If you have a config.h rename it to config.c. You can and should remove any
    options you don't want to explicitly override
