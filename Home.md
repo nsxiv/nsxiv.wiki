@@ -1,6 +1,11 @@
 ## Welcome to the nsxiv wiki!
 
-For info on how to use nsxiv, please read the manpage.
+For information on how to use nsxiv, please read the manpage.
+
+    $ man nsxiv
+
+For information on how to maintain your customization and configuration, follow
+this [suckless guide](http://dwm.suckless.org/customisation/patches_in_git/).
 
 - - -
 
