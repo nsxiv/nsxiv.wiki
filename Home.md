@@ -26,7 +26,9 @@ find . -type f | shuf | nsxiv -i -S 2
 ```
 
 ## Build scripts
+
 Here are some examples scripts which change the behavior of compilation/linkage:
+
 | Name | Comments |
 | :--  | :--      |
 | [override-config](https://github.com/nsxiv/nsxiv/wiki/override-config) | Specify only the options you want to override in config.c |
