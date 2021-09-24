@@ -14,7 +14,16 @@ Here are some examples scripts which add new and commonly requested functionalit
 | [nsxiv-url](https://github.com/nsxiv/nsxiv/wiki/nsxiv-url) | Open remote files. |
 | [nsxiv-rifle](https://github.com/nsxiv/nsxiv/wiki/nsxiv-rifle) | Open all images in a directory. |
 | [nsxiv-saver](https://github.com/nsxiv/nsxiv/wiki/nsxiv-saver) | Use nsxiv as a xsecurelock screensaver |
-| [nsxiv-random](https://github.com/nsxiv/nsxiv/wiki/nsxiv-random) | Randomize nsxiv input images |
+
+## Tips and Tricks
+
+These are a couple small one liner tips and tricks which you can incorporate into the scripts above.
+
+* Randomize images for slideshow
+
+```sh
+find . -type f | shuf | nsxiv -i -S 2
+```
 
 ## Build scripts
 Here are some examples scripts which change the behavior of compilation/linkage:
