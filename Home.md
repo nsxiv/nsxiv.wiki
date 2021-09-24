@@ -31,4 +31,4 @@ Here are some examples scripts which change the behavior of compilation/linkage:
 
 | Name | Comments |
 | :--  | :--      |
-| [override-config](https://github.com/nsxiv/nsxiv/wiki/override-config) | Specify only the options you want to override in config.c |
+| [override-config](https://github.com/nsxiv/nsxiv/wiki/override-config) | Make your config forwards compatible |
