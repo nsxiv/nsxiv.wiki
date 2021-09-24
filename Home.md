@@ -17,7 +17,7 @@ Here are some examples scripts which add new and commonly requested functionalit
 
 ## Tips and Tricks
 
-These are a couple small one liner tips and tricks which you can incorporate into the scripts above.
+These are a couple small one liner tips and tricks which you can incorporate into your personal scripts.
 
 * Randomize images for slideshow
 
