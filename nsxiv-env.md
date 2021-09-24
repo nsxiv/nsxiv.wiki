@@ -8,7 +8,7 @@ You can edit `NSXIV_OPTS` in the script or export NSXIV_OPTS in your shell profi
 NSXIV_OPTS="${NSXIV_OPTS:-"-a -q"}"
 # set default args here    ^   ^  inside the quotes
 
-while getopts abcfhiopqrtvZ0A:e:G:g:N:n:S:s:T:z: opt; do
+while getopts abcfhiopqrtvZA:e:G:g:N:n:S:s:T:z: opt; do
   case $opt in
     [a-z]|[A-Z]) NSXIV_OPTS="$NSXIV_OPTS -$opt $OPTARG" ;;
     *) exit 1 ;;
